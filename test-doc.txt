@@ -1,0 +1,35 @@
+SuperChat 项目说明
+
+## 项目简介
+SuperChat 是一个基于 AI 的智能聊天助手 demo，核心特色是能模仿用户说话的语气。
+项目使用 Java 17 开发，技术栈最小化，仅依赖 Jackson 做 JSON 处理。
+
+## 核心功能
+1. 风格学习：每聊 3 句话，自动分析用户的口头禅、句式、语气、用词偏好，生成用户画像。
+2. 语气模仿：AI 回复时会融入用户的口头禅和句式，让回复听起来像用户自己说话。
+3. 意图路由：模糊问题会反问澄清，情绪强烈会先共情，清晰问题直接回答。
+4. RAG 文档问答：支持上传 txt、md、pdf、docx 文档，基于文档内容回答问题。
+
+## 技术架构
+- 后端：Java 17 + JDK 自带 HttpServer（零 Web 框架依赖）
+- 前端：原生 HTML/CSS/JS（零构建零框架）
+- LLM：智谱 GLM-4-Flash（免费，每天 1000 次调用）
+- 向量检索：智谱 embedding-2（免费），余弦相似度
+
+## 配置说明
+配置文件 config.properties 包含以下项：
+- openai.api.key：API 密钥
+- openai.base.url：接口地址，默认智谱
+- openai.model：对话模型，默认 glm-4-flash
+- openai.style.model：风格分析模型
+
+## 启动方式
+命令行模式：mvn exec:java
+Web 模式：mvn exec:java -Dexec.args="--web"
+默认端口 8080，可用 --port=xxxx 自定义。
+
+## 数据存储
+用户画像和文档索引都存在 ~/.super-chat/ 目录下：
+- profile.json：用户风格画像
+- rag-index.json：RAG 文档向量索引
+- docs/：上传的原始文档文件

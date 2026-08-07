@@ -1,0 +1,36 @@
+# ============================================================
+# SuperChat .gitignore
+# ============================================================
+
+# ---- 敏感配置（含 API Key，切勿提交）----
+config.properties
+
+# ---- 运行时数据（用户画像 + RAG 索引 + 上传文档）----
+.super-chat-data/
+
+# ---- Maven 构建产物 ----
+target/
+*.class
+*.jar
+*.war
+
+# ---- IDE 文件 ----
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+
+# ---- 系统/编辑器 ----
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# ---- 日志 ----
+*.log
+logs/
